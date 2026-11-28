@@ -3,7 +3,7 @@
 // HERPATH AI - USER AUTHENTICATION
 // =========================================
 
-const API_URL = "http://127.0.0.1:5000/api";
+const API_URL = "https://hafsasaddique.pythonanywhere.com/api";
 
 // REGISTRATION
 const registerForm = document.getElementById("registerForm");
