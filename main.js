@@ -61,6 +61,7 @@ if (registerForm) {
 }
 
 
+
 // LOGIN
 const loginForm = document.getElementById("loginForm");
 
@@ -92,6 +93,9 @@ if (loginForm) {
                 throw new Error(data.message || "Login failed.");
             }
 
+            // Save login status
+            localStorage.setItem("isLoggedIn", "true");
+
             alert("Login successful! Welcome back.");
 
             window.location.href = "dashboard.html";
@@ -111,8 +115,11 @@ if (loginForm) {
 
 
 function togglePassword() {
+
     const password = document.getElementById("password");
+
     password.type = password.type === "password" ? "text" : "password";
+
 }
 
 // HerPath AI Dashboard Navigation
@@ -1233,3 +1240,32 @@ if (profileResponse.ok) {
 
 }
 
+// Homepage Feature Card Login Protection
+
+const featureCards = document.querySelectorAll(".feature-card");
+
+featureCards.forEach(function(card) {
+
+    card.addEventListener("click", function(event) {
+
+        event.preventDefault();
+
+        const destination = card.dataset.page;
+
+        const isLoggedIn = localStorage.getItem("isLoggedIn");
+
+        if (isLoggedIn === "true") {
+
+            window.location.href = destination;
+
+        } else {
+
+            alert("Please log in first to access this feature!");
+
+            window.location.href = "login.html";
+
+        }
+
+    });
+
+});
