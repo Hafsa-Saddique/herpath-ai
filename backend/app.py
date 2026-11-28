@@ -17,17 +17,24 @@ load_dotenv(BASE_DIR / ".env")
 
 app = Flask(__name__)
 
-app.config["SECRET_KEY"] = os.getenv("FLASK_SECRET_KEY", "herpath-dev-secret-change-this")
-app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
+app.config["SECRET_KEY"] = os.getenv(
+    "FLASK_SECRET_KEY",
+    "herpath-dev-secret-change-this"
+)
+
+is_production = os.getenv("COOKIE_SECURE", "false").lower() == "true"
+
+app.config["SESSION_COOKIE_SAMESITE"] = "None" if is_production else "Lax"
 app.config["SESSION_COOKIE_HTTPONLY"] = True
-app.config["SESSION_COOKIE_SECURE"] = False  # Local HTTP development only
+app.config["SESSION_COOKIE_SECURE"] = is_production
 
 CORS(
     app,
     supports_credentials=True,
     origins=[
         "http://127.0.0.1:5501",
-        "http://localhost:5501"
+        "http://localhost:5501",
+        "https://herpath-ai-six.vercel.app/"
     ]
 )
 
