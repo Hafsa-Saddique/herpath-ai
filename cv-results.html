@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HerPath AI | CV Analysis Results</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="cv-results-container">
+
+        <header class="cv-results-header">
+            <h1>Your CV Analysis Results</h1>
+            <p>
+                Your personalized career feedback, strengths,
+                and improvement recommendations from HerPath AI.
+            </p>
+        </header>
+
+        <section class="cv-result-card">
+            <h2>Overall Feedback</h2>
+            <p id="overallFeedback">Loading...</p>
+        </section>
+
+        <div class="cv-result-grid">
+
+            <section class="cv-result-card cv-strengths">
+                <h2>Your Strengths</h2>
+                <ul id="strengths"></ul>
+            </section>
+
+            <section class="cv-result-card cv-weaknesses">
+                <h2>Areas to Improve</h2>
+                <ul id="weaknesses"></ul>
+            </section>
+
+            <section class="cv-result-card cv-skills">
+                <h2>Skills Identified</h2>
+                <ul id="skillsIdentified"></ul>
+            </section>
+
+            <section class="cv-result-card cv-improvements">
+                <h2>Improvement Suggestions</h2>
+                <ul id="improvements"></ul>
+            </section>
+
+        </div>
+
+        <section class="cv-result-card cv-careers">
+            <h2>Suggested Career Paths</h2>
+            <ul id="careerSuggestions"></ul>
+        </section>
+
+        <section class="cv-result-card cv-final-summary">
+            <h2>Final Assessment</h2>
+            <p id="finalSummary"></p>
+        </section>
+
+        <div class="cv-results-actions">
+            <button
+                class="cv-results-button"
+                onclick="window.location.href='dashboard.html'">
+                Back to Dashboard
+            </button>
+        </div>
+
+    </main>
+
+    <script src="cv-results.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | HerPath AI</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="container nav-content">
+
+            <a href="index.html" class="logo">
+                HerPath AI
+            </a>
+
+            <a href="index.html" class="btn btn-outline">
+                Back to Home
+            </a>
+
+        </div>
+    </header>
+
+    <main class="register-section">
+
+        <div class="register-card">
+
+            <h1>Welcome Back!</h1>
+
+            <p>
+                Continue your career development journey.
+            </p>
+
+            <form id="loginForm">
+
+                <label for="email">Email Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter your email"
+                    required
+                >
+
+                <label for="password">Password</label>
+                    <div class="password-wrapper">
+                       <input type="password" id="password" placeholder="Enter your password" required>
+                       <span onclick="togglePassword()">👁</span>
+                    </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Login
+                </button>
+
+            </form>
+
+            <p class="login-text">
+                Don't have an account?
+                <a href="register.html">Create Account</a>
+            </p>
+
+        </div>
+
+    </main>
+  
+    <script src="./main.js"></script>
+</body>
+</html>

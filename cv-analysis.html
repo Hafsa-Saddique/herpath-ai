@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HerPath AI | CV Upload</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="cv-container">
+
+        <h1>CV Analysis</h1>
+
+        <p>
+            Upload your CV to receive insights
+            about your skills and career profile.
+        </p>
+
+        <div class="cv-upload-box">
+
+            <h3>Upload Your CV (Optional)</h3>
+
+            <p>
+                Don't have a CV yet? No problem!
+                You can continue without uploading one.
+            </p>
+
+            <input
+                type="file"
+                id="cvFile"
+                accept=".pdf"
+            >
+
+            <p id="fileMessage"></p>
+
+            <button type="button" id="continueBtn">
+                Continue
+            </button>
+
+        </div>
+
+    </div>
+
+    <script src="cv-upload.js"></script>
+
+</body>
+</html>

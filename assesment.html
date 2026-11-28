@@ -1,0 +1,238 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HerPath AI | Career Assessment</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="assessment-container">
+
+        <header class="assessment-header">
+            <h1>HerPath AI</h1>
+            <p>Your Career Journey Starts Here</p>
+        </header>
+
+       
+<main class="assessment-content">
+
+    <h2>Let's Discover Your Career Path</h2>
+
+    <p>
+        Tell us about yourself so we can understand
+        your interests, skills, and career goals.
+    </p>
+
+    <form id="assessmentForm">
+
+        <!-- Education Level -->
+
+        <div class="form-group">
+
+            <label for="education">What is your current education level?</label>
+
+            <select id="education" required>
+                <option value="">Select your education</option>
+                <option>Matric</option>
+                <option>Intermediate</option>
+                <option>Bachelor's Degree</option>
+                <option>Master's Degree</option>
+                <option>Other</option>
+            </select>
+
+        </div> 
+
+        <!-- Current Status -->
+
+        <div class="form-group">
+
+            <label for="status">What best describes you?</label>
+
+            <select id="status" required>
+                <option value="">Select your status</option>
+                <option>Student</option>
+                <option>Fresh Graduate</option>
+                <option>Job Seeker</option>
+                <option>Working Professional</option>
+                <option>Career Changer</option>
+            </select>
+
+        </div>
+
+        <!-- Career Experience -->
+
+        <div class="form-group">
+
+            <label for="experience">What is your experience level in technology?</label>
+
+            <select id="experience" required>
+                <option value="">Select your experience</option>
+                <option>Complete Beginner</option>
+                <option>Some Basic Knowledge</option>
+                <option>Intermediate</option>
+                <option>Experienced Professional</option>
+            </select>
+
+        </div>
+
+
+<!-- Career Interests -->
+
+<div class="form-group">
+
+    <label>Which technology fields interest you?</label>
+
+    <p class="field-description">
+        Select one or more fields that you would like to explore.
+    </p>
+
+    <div class="checkbox-group">
+
+        <label>
+            <input type="checkbox" name="interests" value="Web Development">
+            Web Development
+        </label>
+
+        <label>
+            <input type="checkbox" name="interests" value="Artificial Intelligence">
+            Artificial Intelligence
+        </label>
+
+        <label>
+            <input type="checkbox" name="interests" value="Cybersecurity">
+            Cybersecurity
+        </label>
+
+        <label>
+            <input type="checkbox" name="interests" value="Data Science">
+            Data Science
+        </label>
+
+        <label>
+            <input type="checkbox" name="interests" value="Cloud Computing">
+            Cloud Computing
+        </label>
+
+        <label>
+            <input type="checkbox" name="interests" value="UI UX Design">
+            UI/UX Design
+        </label>
+
+        <label>
+            <input type="checkbox" name="interests" value="Not Sure">
+            I'm not sure yet
+        </label>
+
+    </div>
+
+</div>
+
+
+<!-- Technical Skills -->
+
+<div class="form-group">
+
+    <label for="skills">What technical skills do you currently have?</label>
+
+    <p class="field-description">
+        You can leave this empty if you are a complete beginner.
+    </p>
+
+    <textarea
+        id="skills"
+        name="skills"
+        placeholder="Example: HTML, CSS, JavaScript, Python..."
+        rows="4"></textarea>
+
+</div>
+
+<!-- Career Goals -->
+
+<div class="form-group">
+
+    <label for="careerGoal">
+        What is your main career goal?
+    </label>
+
+    <select id="careerGoal" name="careerGoal" required>
+
+        <option value="">Select your career goal</option>
+
+        <option value="Get my first job">
+            Get my first job
+        </option>
+
+        <option value="Learn new technical skills">
+            Learn new technical skills
+        </option>
+
+        <option value="Start freelancing">
+            Start freelancing
+        </option>
+
+        <option value="Get an internship">
+            Get an internship
+        </option>
+
+        <option value="Apply for scholarships">
+            Apply for scholarships
+        </option>
+
+        <option value="Change my career">
+            Change my career
+        </option>
+
+        <option value="Advance my career">
+            Advance my career
+        </option>
+
+        <option value="Explore career opportunities">
+            Explore career opportunities
+        </option>
+
+    </select>
+
+</div>
+
+
+<!-- Additional Goals -->
+
+<div class="form-group">
+
+    <label for="additionalGoals">
+        Anything else you want us to know? (Optional)
+    </label>
+
+    <textarea
+        id="additionalGoals"
+        name="additionalGoals"
+        rows="4"
+        placeholder="Tell us about your dreams, challenges or future plans...">
+    </textarea>
+
+</div>
+
+
+<!-- Submit Button -->
+
+<button type="submit" class="assessment-btn">
+    Create My Career Path
+</button>
+
+    </form>
+
+</main>
+
+    </div>
+
+    <script src="main.js"></script>
+
+</body>
+</html>
