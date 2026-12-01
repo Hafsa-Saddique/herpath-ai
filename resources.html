@@ -14,6 +14,9 @@
 <body>
 
     <div class="resources-container">
+        <a href="dashboard.html" class="back-dashboard">
+         ← Back to Dashboard
+        </a>
 
         <h1>Learning Resources</h1>
 
@@ -22,41 +25,71 @@
             the skills needed to achieve your career goals.
         </p>
 
-        <div class="resource-categories">
+        
+<div class="resource-categories">
 
-            <div class="resource-card">
-                <h2>Web Development</h2>
-                <p>Learn HTML, CSS, JavaScript and build websites.</p>
-                <button onclick="alert('Web button clicked'); showResources('web');">
-    Explore Resources
-</button>
-            </div>
+    <div class="resource-card">
+        <h2>Web Development</h2>
+        <p>Learn HTML, CSS, JavaScript and build websites.</p>
+        <button onclick="showResources('web')">Explore Resources</button>
+    </div>
 
-            <div class="resource-card">
-                <h2>Artificial Intelligence</h2>
-                <p>Explore AI, machine learning and intelligent systems.</p>
-                <button onclick="showResources('ai')">
-                    Explore Resources
-                </button>
-            </div>
+    <div class="resource-card">
+        <h2>Artificial Intelligence</h2>
+        <p>Explore AI, machine learning and intelligent systems.</p>
+        <button onclick="showResources('ai')">Explore Resources</button>
+    </div>
 
-            <div class="resource-card">
-                <h2>Cloud Computing</h2>
-                <p>Understand cloud platforms and cloud technologies.</p>
-                <button onclick="showResources('cloud')">
-                    Explore Resources
-                </button>
-            </div>
+    <div class="resource-card">
+        <h2>Cloud Computing</h2>
+        <p>Understand cloud platforms and cloud technologies.</p>
+        <button onclick="showResources('cloud')">Explore Resources</button>
+    </div>
 
-            <div class="resource-card">
-                <h2>Cybersecurity</h2>
-                <p>Learn about online security and protecting digital systems.</p>
-                <button onclick="showResources('cyber')">
-                    Explore Resources
-                </button>
-            </div>
+    <div class="resource-card">
+        <h2>Cybersecurity</h2>
+        <p>Learn online security, ethical hacking and digital protection.</p>
+        <button onclick="showResources('cyber')">Explore Resources</button>
+    </div>
 
-        </div>
+    <div class="resource-card">
+        <h2>Data Science & Analytics</h2>
+        <p>Learn Python, data analysis, statistics and visualization.</p>
+        <button onclick="showResources('data')">Explore Resources</button>
+    </div>
+
+    <div class="resource-card">
+        <h2>Software Engineering</h2>
+        <p>Explore programming, software development and engineering principles.</p>
+        <button onclick="showResources('software')">Explore Resources</button>
+    </div>
+
+    <div class="resource-card">
+        <h2>UI/UX Design</h2>
+        <p>Learn user interface design, user experience and prototyping.</p>
+        <button onclick="showResources('uiux')">Explore Resources</button>
+    </div>
+
+    <div class="resource-card">
+        <h2>Mobile App Development</h2>
+        <p>Discover Android, iOS and cross-platform application development.</p>
+        <button onclick="showResources('mobile')">Explore Resources</button>
+    </div>
+
+
+    <div class="resource-card">
+        <h2>Database Management</h2>
+        <p>Learn SQL, database design and data management.</p>
+        <button onclick="showResources('database')">Explore Resources</button>
+    </div>
+
+    <div class="resource-card">
+        <h2>DevOps & IT Support</h2>
+        <p>Explore Linux, Git, automation, networking and deployment.</p>
+        <button onclick="showResources('devops')">Explore Resources</button>
+    </div>
+
+</div>
 
         <div id="resource-results"></div>
 

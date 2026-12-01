@@ -3,7 +3,7 @@
 // HERPATH AI - USER AUTHENTICATION
 // =========================================
 
-const API_URL = "https://hafsasaddique.pythonanywhere.com/api";
+const API_URL = "http://127.0.0.1:5000/api";
 
 // REGISTRATION
 const registerForm = document.getElementById("registerForm");
@@ -930,14 +930,74 @@ function showResources(category) {
                 <li><a href="https://www.netacad.com/" target="_blank">Cisco Networking Academy</a></li>
                 <li><a href="https://grow.google/certificates/cybersecurity/" target="_blank">Google Cybersecurity Certificate</a></li>
             </ul>
+        `,
+
+        data: `
+            <h2>Data Science & Analytics Resources</h2>
+            <ul>
+                <li><a href="https://www.kaggle.com/learn" target="_blank">Kaggle Learn</a></li>
+                <li><a href="https://www.datacamp.com/" target="_blank">DataCamp</a></li>
+                <li><a href="https://pandas.pydata.org/docs/" target="_blank">Pandas Documentation</a></li>
+            </ul>
+        `,
+
+        software: `
+            <h2>Software Engineering Resources</h2>
+            <ul>
+                <li><a href="https://www.geeksforgeeks.org/" target="_blank">GeeksforGeeks</a></li>
+                <li><a href="https://www.coursera.org/specializations/software-engineering" target="_blank">Software Engineering Courses</a></li>
+                <li><a href="https://github.com/skills" target="_blank">GitHub Skills</a></li>
+            </ul>
+        `,
+
+        uiux: `
+            <h2>UI/UX Design Resources</h2>
+            <ul>
+                <li><a href="https://www.figma.com/resource-library/" target="_blank">Figma Resources</a></li>
+                <li><a href="https://www.interaction-design.org/" target="_blank">Interaction Design Foundation</a></li>
+                <li><a href="https://www.nngroup.com/articles/" target="_blank">Nielsen Norman Group</a></li>
+            </ul>
+        `,
+
+        mobile: `
+            <h2>Mobile App Development Resources</h2>
+            <ul>
+                <li><a href="https://developer.android.com/courses" target="_blank">Android Developers</a></li>
+                <li><a href="https://docs.flutter.dev/" target="_blank">Flutter Documentation</a></li>
+                <li><a href="https://reactnative.dev/docs/getting-started" target="_blank">React Native</a></li>
+            </ul>
+        `,
+
+    
+        database: `
+            <h2>Database Management Resources</h2>
+            <ul>
+                <li><a href="https://www.w3schools.com/sql/" target="_blank">W3Schools SQL</a></li>
+                <li><a href="https://www.postgresql.org/docs/" target="_blank">PostgreSQL Documentation</a></li>
+                <li><a href="https://sqlbolt.com/" target="_blank">SQLBolt Interactive Lessons</a></li>
+            </ul>
+        `,
+
+        devops: `
+            <h2>DevOps & IT Support Resources</h2>
+            <ul>
+                <li><a href="https://www.docker.com/101-tutorial/" target="_blank">Docker Tutorial</a></li>
+                <li><a href="https://docs.github.com/en/actions" target="_blank">GitHub Actions</a></li>
+                <li><a href="https://linuxjourney.com/" target="_blank">Linux Journey</a></li>
+            </ul>
         `
 
     };
 
-    resourcesContainer.innerHTML = resources[category] || "<p>No resources available.</p>";
+    resourcesContainer.innerHTML =
+        resources[category] || "<p>No resources available.</p>";
+
+    resourcesContainer.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
 
 }
-
 
 // HERPATH AI - OPPORTUNITIES
 
@@ -1200,72 +1260,93 @@ if (profileResponse.ok) {
     loadDashboardUser();
 
 
-    // LOGOUT
-    const logoutBtn = document.getElementById("logoutBtn");
+   
+ // LOGOUT
+const logoutBtn = document.getElementById("logoutBtn");
 
-    if (logoutBtn) {
+if (logoutBtn) {
 
-        logoutBtn.addEventListener("click", async function() {
+    logoutBtn.addEventListener("click", async function() {
 
-            try {
+        try {
 
-                const response = await fetch(
-                    "http://127.0.0.1:5000/api/logout",
-                    {
-                        method: "POST",
-                        credentials: "include"
-                    }
-                );
-
-                if (!response.ok) {
-                    throw new Error("Logout failed.");
+            const response = await fetch(
+                `${API_URL}/logout`,
+                {
+                    method: "POST",
+                    credentials: "include"
                 }
+            );
 
-                localStorage.removeItem("herpathUserProfile");
-
-                window.location.href = "login.html";
-
+            if (!response.ok) {
+                throw new Error("Logout failed.");
             }
 
-            catch (error) {
-
-                console.error("Logout Error:", error);
-                alert("Unable to log out. Please try again.");
-
-            }
-
-        });
-
-    }
-
-}
-
-// Homepage Feature Card Login Protection
-
-const featureCards = document.querySelectorAll(".feature-card");
-
-featureCards.forEach(function(card) {
-
-    card.addEventListener("click", function(event) {
-
-        event.preventDefault();
-
-        const destination = card.dataset.page;
-
-        const isLoggedIn = localStorage.getItem("isLoggedIn");
-
-        if (isLoggedIn === "true") {
-
-            window.location.href = destination;
-
-        } else {
-
-            alert("Please log in first to access this feature!");
+            localStorage.removeItem("isLoggedIn");
+            localStorage.removeItem("herpathUserProfile");
 
             window.location.href = "login.html";
 
         }
 
+        catch (error) {
+
+            console.error("Logout Error:", error);
+            alert("Unable to log out. Please try again.");
+
+        }
+
     });
 
-});
+}
+}
+
+
+// =========================================
+// HERPATH AI - HOMEPAGE FEATURE PROTECTION
+// =========================================
+
+const featureCards = document.querySelectorAll(
+    ".feature-card[data-page]"
+);
+
+featureCards.forEach(function(card) {
+
+    card.addEventListener("click", async function(event) {
+
+        event.preventDefault();
+
+        const destination = card.dataset.page;
+
+        try {
+
+            // Verify actual login session with Flask
+            const response = await fetch(`${API_URL}/me`, {
+                method: "GET",
+                credentials: "include"
+            });
+
+            if (response.ok) {
+
+                // User is authenticated
+                window.location.href = destination;
+
+            } else {
+
+                // User is not authenticated
+                alert("Please log in first to access this feature!");
+                window.location.href = "login.html";
+
+            }
+
+        } catch (error) {
+
+            console.error("Authentication Error:", error);
+
+            alert("Unable to verify your login. Please try again.");
+
+        }
+
+    });
+
+}); 

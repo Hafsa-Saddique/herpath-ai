@@ -135,6 +135,11 @@ def register():
                 "SELECT * FROM users WHERE id = ?",
                 (cursor.lastrowid,)
             ).fetchone()
+            print("DATABASE LOCATION:", DATABASE)
+            print("USER FOUND:", bool(user))
+
+        if user:
+             print("PASSWORD HASH FORMAT:", user["password"][:20])
 
         session.clear()
         session["user_id"] = user["id"]
